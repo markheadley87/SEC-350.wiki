@@ -88,7 +88,11 @@ save
 
 - Type the command ```ssh-keygen``` on your local machine (or VM box in our case, rw01 or mgmt are good examples)
 - Save the file to its default suggested location (The key will be called ```id_rsa``` and the associated public key is ```id_rsa.pub```)
-- 
-- 
+- To copy your public key to a server, use the command: ```ssh-copy-id {username}@{host address}
+- Say yes if prompted
+- Enter your password if prompted
+- To authenticate to your server using the key you just made, type this command ```ssh {username}@{host address}```
+- Type yes if prompted to save fingerprint
+- If you have a passphrase, enter that to login, if not, you'll be logged in automatically
 
 
