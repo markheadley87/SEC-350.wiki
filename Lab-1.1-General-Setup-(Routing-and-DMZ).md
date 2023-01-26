@@ -182,6 +182,27 @@ sudo firewall-cmd --list-all
 - Navigate to the rsyslog conf file located at ```/etc/rsyslog.conf```
 - Open it with the ```vi``` command or ```nano``` (if installed) and make sure the cfg with the UDP and TCP looks like this:
 ![image](https://user-images.githubusercontent.com/71234063/214754525-72147efc-0e82-4153-9963-ef3dc900367c.png)
+- Restart rsyslog with the command ```sudo systemctl restart rsyslog``` and login with your password when prompted
+- Make sure the ports are working with the command ```netstat -tupan | grep 514```
+
+### Configuring the rsyslog client on WEB01
+
+- Install rsyslog (we're on the WEB01 vm by the way) with ```sudo yum install rsyslog -y``` (the -y automatically says yes to the install)
+- Make sure to enable rsyslog by typing ```systemctl enable rsyslog``` and login when prompted with an authenticated user
+- Create a config file in by typing the command ```vi (or nano) /etc/rsyslog.d/sec350.conf```
+- Add a line with this text ```user.notice@172.16.50.5```
+- Restart the rsyslog process with ```sudo restart rsyslog``` and login when prompted
+- Go back to LOG01, and on that, type this command ```tail -f /var/log/messages```
+- Go back again to WEB01 and using these commands send a message:
+```
+sudo systemctl restart rsyslog (login when prompted)
+logger -t test TESTFROMWEB01TOLOG01
+```
+- You should see on LOG01 a message come through.
+
+### Created a tunneled SSH session
+- On RW01, ssh into WEB01 with ```ssh {username}@172.16.50.3``` and login. (Say yes to any certificates)
+- Now that you're in that ssh session, ssh into LOG01 with the following command ```ssh {username}@172.16.50.5```
 
 
 
