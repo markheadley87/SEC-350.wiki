@@ -163,8 +163,25 @@ Gateway: 10.0.17.119
 
 - Add that, make sure its all saved
 - Reset the network through the ```nmtui``` command by turning the network on and off again (we've done this before)
-- Browse 
+- Browse to ```http://172.16.50.3``` in RW01's web browser of your choice
 
+### Configure rsyslog service on LOG01
+
+- Lets add port 514 on the udp and tcp protocols permanently to the firewall using these commands:
+```
+sudo firewall-cmd --add-port=514/tcp --permanent
+sudo firewall-cmd --add-port=514/udp --permanent
+sudo firewall-cmd --reload
+```
+
+- List all the firewall ports with this command to make sure it was added correctly:]
+```
+sudo firewall-cmd --list-all
+```
+
+- Navigate to the rsyslog conf file located at ```/etc/rsyslog.conf```
+- Open it with the ```vi``` command or ```nano``` (if installed) and make sure the cfg with the UDP and TCP looks like this:
+![image](https://user-images.githubusercontent.com/71234063/214754525-72147efc-0e82-4153-9963-ef3dc900367c.png)
 
 
 
