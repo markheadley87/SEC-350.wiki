@@ -58,12 +58,112 @@ save
 ```
 (Commit and save after each command like normal, im just gonna put a == there for reference next time)
 
+- Test with a ping to google
 
+### Configure WEB01
 
+- Make sure the VM is on the correct network (in this case its the DMZ network)
+- Login as root using the passwords from the password sheet
+- Add a sudo user using the commands:
+```
+adduser {username}
+passwd {username}
+passwd root (resets the root account password as well while we're doing this)
+usermod -aG wheel {username}
+```
 
+- Type: ```nmtui``` set the ip to ```172.16.50.3/29``` (include the subnet) and set gateway+dns to ```172.16.50.2```
+- Turn the interface off and on again to make it apply
+- Set hostname with ```sudo hostname {hostname}
+- Logout and login as the new user
+- Run ifconfig to make sure the IP saved
+- Ping 172.16.50.2
 
+### Make FW01 do NAT and DNS forwarding
 
+- Configure the NAT:
+```
+configure
+set nat source rule 10 description "NAT from DMZ to WAN"
+set nat source rule 10 outbound-interface eth0 
+set nat source rule 10 source address 172.16.50.0/29
+set nat source rule 10 translation address masquerade
+commit
+save
+```
+(== see above)
 
+- Show the NAT rule with: show ```nat source rule 10```
+- Restart web01 and ping 8.8.8.8
+- Configure DNS:
+```
+set service dns forwarding listen-address 172.16.50.2
+set service dns forwarding allow-from 172.16.50.0/29
+set service dns fowarding system
+commit
+save
+```
+(==)
+
+- Restart web01 and ping google
+
+### Configure LOG01
+
+- Make sure LOG01 VM is on the DMZ network
+- Add new user with:
+```
+adduser {username}
+passwd {username}
+passwd root (resets the root account password as well while we're doing this)
+usermod -aG wheel {username}
+```
+
+- Use nmtui to set IP to ```172.16.50.5/29``` and Gateway+DNS to ```172.16.50.2```
+- Set hostname to log01-{hostname} with the ```hostname {hostname}``` command
+- Restart the VM, ```ifconfig``` to check ip, and ping google
+
+### Configure HTTPD on WEB01
+
+- Install httpd with ```sudo yum install httpd -y```
+- Enable and start the HTTPD service with:
+```
+sudo systemctl enable httpd
+sudo systemctl start httpd
+```
+
+- Allow the httpd service and ports through firewalld:
+```
+sudo firewall-cmd --add-service=http --permanent
+sudo firewall-cmd --add-service=http --permanent
+sudo firewall-cmd --add-port=80/tcp --permanent
+sudo firewall-cmd --add-port=443/tcp --permanent
+sudo firewall-cmd --reload
+(And if needed)
+systemctl restart firewalld
+systemctl enable firewalld
+```
+
+### Test httpd on WEB01 from RW01
+
+- On the RW01 box, go to the network connection settings
+- Double click the "Wireless Connection 1" selection
+- Edit the addresses if necessary (if so, do below)
+```
+Address: 10.0.17.19 (This address is mine, add your own)
+Netmask: 24
+Gateway: 10.0.17.2
+```
+
+- Then add a static route with the values:
+```
+Address: 172.16.50.0
+Netmask: 255.255.255.248
+Gateway: 10.0.17.119
+```
+
+- Add that, make sure its all saved
+- Reset the network through the ```nmtui``` command by turning the network on and off again (we've done this before)
+- Browse 
 
 
 
