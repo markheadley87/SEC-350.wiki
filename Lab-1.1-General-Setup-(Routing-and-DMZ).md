@@ -200,9 +200,11 @@ logger -t test TESTFROMWEB01TOLOG01
 ```
 - You should see on LOG01 a message come through.
 
-### Created a tunneled SSH session
+### Creating a tunneled SSH session
 - On RW01, ssh into WEB01 with ```ssh {username}@172.16.50.3``` and login. (Say yes to any certificates)
 - Now that you're in that ssh session, ssh into LOG01 with the following command ```ssh {username}@172.16.50.5```
+
+### All Good!
 
 
 
