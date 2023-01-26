@@ -15,5 +15,5 @@
 
 ```module(load="builtin:omfile" Template="RSYSLOG_TraditionalFileFormat```
 
-- Apply steps 3 - 5 (The directory on these servers for the log is at ```/var/log/messages```` instead)
+- Apply steps 3 - 5 (The directory on these servers for the log is at ```/var/log/messages``` instead)
  
