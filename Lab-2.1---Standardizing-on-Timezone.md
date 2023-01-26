@@ -11,6 +11,7 @@
 
 ### Apply the changes to WEB01 and LOG01
 
-- Apply the same changes to WEB01 and LOG01 by commenting out this line: ```module(load="builtin:omfile" Template="RSYSLOG_TraditionalFileFormat```
+- Apply the same changes to WEB01 and LOG01 by commenting out this line: 
+```module(load="builtin:omfile" Template="RSYSLOG_TraditionalFileFormat```
 - Apply steps 3 - 5 (The directory on these servers for the log is at ```/var/log/messages```` instead)
  
