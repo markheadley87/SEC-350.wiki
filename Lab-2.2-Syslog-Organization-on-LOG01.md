@@ -45,4 +45,50 @@ cd /etc/rsyslog.d/
 wget https://raw.githubusercontent.com/gmcyber/sec350-share/main/03-sec350.conf
 ```
 
+- Restart rsyslog on LOG01 using systemctl
+- Log on to WEB01 and send a logger message: ```logger -t SEC350 Testing web01 -> log01 custom rsyslog configuration```
+- Log back onto log01 and type these two commands:
+
+```
+ls -lR --color /var/log/remote-syslog/
+cat /var/log/remote-syslog/web01-{yourname}/{Date+SEC350.log}
+```
+
+### WEB01: Logging Authorization Events
+
+- Login to web01 and create the file add these lines into ```/etc/rsyslog.d/sec350-client.conf```
+
+```
+user.notice @172.16.50.5
+authpriv.* @172.16.50.5
+```
+
+- Restart rsyslog through systemctl
+- SSH into web01 from rw01 making sure to get the password wrong 2 or so times, then login correctly
+- SSH into log01 through mgmt01 and type these commands to see the invalid password logs:
+
+```
+cd /var/log/remote-syslog/web01-{yourname}/
+ls (To show the log files)
+cat {date+sshd.log}
+```
+
+- You should see the logs for the failed password logins
+
+### Changing a vyos Password
+
+```
+configure
+set system login user {username} authentication plaintext-password {password}
+commit (This stores and encrypts the password)
+save
+````
+
+### How to Enable Keybased SSH Authentication
+
+- Type the command ```ssh-keygen``` on your local machine (or VM box in our case, rw01 or mgmt are good examples)
+- Save the file to its default suggested location (The key will be called ```id_rsa``` and the associated public key is ```id_rsa.pub```)
+- 
+- 
+
 
