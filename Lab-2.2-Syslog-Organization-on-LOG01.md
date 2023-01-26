@@ -34,5 +34,15 @@ commit
 save
 ```
 
-- 
+### Log Organization
+
+- Log into LOG01 and re-comment the UDP and TCP lines in ```/etc/rsyslog.conf``` that we un-commented in Lab 1.1 (they start with "module(load= and then the line below that too)
+- Install wget with: ```sudo yum install wget -y```
+- Drop in the file [File](https://raw.githubusercontent.com/gmcyber/sec350-share/main/03-sec350.conf) into the /etc/rsyslog.d/ directory using this command
+
+```
+cd /etc/rsyslog.d/
+wget https://raw.githubusercontent.com/gmcyber/sec350-share/main/03-sec350.conf
+```
+
 
