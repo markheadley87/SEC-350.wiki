@@ -75,6 +75,11 @@ cat {date+sshd.log}
 
 - You should see the logs for the failed password logins
 
+### Show the Tree Structure
+
+- cd to ```/var/log/remote-syslog```
+- type the command ```tree```
+
 ### Changing a vyos Password
 
 ```
