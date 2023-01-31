@@ -27,8 +27,8 @@ save
 - Create new DNS service rules as well using these chain of commands:
 
 ```
-set service dns forwarding listen-address 172.16.50.2
-set service dns forwarding allow-from 172.16.50.0/29
+set service dns forwarding listen-address 172.16.150.2
+set service dns forwarding allow-from 172.16.150.0/29
 set service dns fowarding system (This may go through, probably because we already did it in Lab 1.1 but it worked fine in my case)
 commit
 save
