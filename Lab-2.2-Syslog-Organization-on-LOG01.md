@@ -4,7 +4,7 @@
 
 - Place the MGMT01 vm onto the SEC350-LAN network
 - Once in the VM, change the password of the champuser account with ```passwd```
-- Give it the ip address: ```172.16.150.10``` through ```nmtui```
+- Give it the ip address: ```172.16.150.10``` through ```nmtui``` making sure to set the IPv4 to Manual
 - Set the default gateway and dns to: ```172.16.150.2```
 - Turn the network on and off again inside of ```nmtui```
 - Set the hostname with: ```sudo hostname mgmt01-{hostname}```
