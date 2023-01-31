@@ -18,7 +18,7 @@
 configure
 set nat source rule 9 description "NAT from LAN to WAN"
 set nat source rule 9 outbound-interface eth0 
-set nat source rule 9 source address 172.16.150.0/29
+set nat source rule 9 source address 172.16.150.0/24
 set nat source rule 9 translation address masquerade
 commit
 save
@@ -28,7 +28,7 @@ save
 
 ```
 set service dns forwarding listen-address 172.16.150.2
-set service dns forwarding allow-from 172.16.150.0/29
+set service dns forwarding allow-from 172.16.150.0/24
 set service dns fowarding system (This may go through, probably because we already did it in Lab 1.1 but it worked fine in my case)
 commit
 save
