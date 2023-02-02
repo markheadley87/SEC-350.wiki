@@ -110,7 +110,7 @@ DNS:  172.16.200.2
 IP: 172.16.200.10/28
 Gateway:  172.16.200.2
 DNS: 172.16.200.2	
-Hostname: wazuh-yourname (yes you can do this through nmtui)
+Hostname: wazuh-yourname
 ```
 - Netplan Format like this in the directory ```sudo nano /etc/netplan/00-installer-config.yaml```: 
 ```
@@ -126,7 +126,7 @@ network:
      addresses: [172.16.200.2]
  version: 2
 ```
-
+- Set the hostname with: ```sudo hostname wazuh-{yourname}```
  
 
 
