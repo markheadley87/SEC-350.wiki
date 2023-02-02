@@ -47,13 +47,22 @@ set interface ethernet eth1 address 172.16.200.2/28
 commit
 save
 ```
-- Set the DNS routing and next hop with these commands: 
+- Set the DNS routing and forwarding and next hop with these commands: 
 ```
 configure
+set service dns forwarding listen-address 172.16.200.2
+set service dns forwarding allow-from 172.16.200.0/28
+commit
+save
 set protocols static route 0.0.0.0/0 next-hop 172.16.150.2
 set system name-server 172.16.150.2
 commit
 save
+```
+- Setup RIP on the firewall
+```
+set protocols rip interface eth0
+set protocols rip network 172.16.200.0/28
 ```
 
 ### Setting up FW01 
@@ -75,7 +84,6 @@ set service dns forwarding allow-from 172.16.200.0/28
 - Configure Rip:
 ```
 set protocols rip interface eth2
-set protocols network 172.16.50.0/29
 set protocols rip network 172.16.50.0/29
 commit
 save
