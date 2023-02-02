@@ -15,4 +15,10 @@ Gateway:  172.16.150.2
 DNS:  172.16.150.2
 ```
 - Change the hostname and create and administrative user (rebooting as needed)
- - Create a
+- Create a new user and make it an Admin account by doing these steps:
+```
+Navigate to: Control Panel > User Accounts > User Accounts > Manage Another Account > Add a new user in PC settings
+Follow the steps given there
+Then change the account type once the account is created either right after creation, or in the same directory as above. 
+```
+- 
