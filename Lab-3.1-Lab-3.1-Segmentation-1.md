@@ -112,6 +112,23 @@ Gateway:  172.16.200.2
 DNS: 172.16.200.2	
 Hostname: wazuh-yourname (yes you can do this through nmtui)
 ```
+- Netplan Format like this: 
+```
+network:
+ ethernets:
+  ens160:
+   dhcp4:no
+   addresses: [172.16.200.10/28]
+   routes:
+     - to: default
+       via: 172.16.200.2
+   nameservers:
+     addresses: [172.16.200.2]
+ version: 2
+```
+
+ 
+
 
 
 
