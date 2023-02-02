@@ -21,4 +21,37 @@ Navigate to: Control Panel > User Accounts > User Accounts > Manage Another Acco
 Follow the steps given there
 Then change the account type once the account is created either right after creation, or in the same directory as above. 
 ```
-- 
+### Setting up FW01-MGMT
+
+- Login to FW01-MGMT using the VYOS credentials in the passwords document
+- Set the hostname by typing:
+```
+configure
+set system host-name fw01-mgmt-{name}
+commit
+save
+exit
+```
+- Set the eth interface descriptions with these commands:
+```
+configure
+set interface ethernet eth(0,1) description SEC350-(LAN/MGMT)
+commit
+save
+```
+- Set the IP's to each interface by typing:
+```
+configure (if you exited)
+set interface ethernet eth0 address 172.16.150.3/24
+set interface ethernet eth1 address 172.16.200.2/28 
+commit
+save
+```
+- Set the DNS routing and next hop with these commands: 
+```
+configure
+set protocols static route 172.16.200.0/28 next-hop 172.16.150.3
+set system name-server 172.16.150.3
+commit
+save
+```
