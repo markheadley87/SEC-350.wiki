@@ -55,3 +55,27 @@ set system name-server 172.16.150.2
 commit
 save
 ```
+
+### Setting up FW01 
+
+- Setup your new NAT rule for the MGMT network:
+```
+set source rule 20 description "NAT from MGMT to WAN"
+set source rule 20 outbound-interface eth0
+set nat source rule 20 source address 172.16.200.0/28
+set nat source rule 20 translation address masquerade
+commit
+save
+```
+- Allow DNS Forwarding
+```
+set service dns forwarding allow-from 172.16.200.2
+set service dns forwarding allow-from 172.16.200.0/28
+```
+- Configure Rip:
+```
+set protocols rip interface eth2
+set protocols network 172.16.50.0/29
+set protocols rip network 172.16.50.0/29
+commit
+save
