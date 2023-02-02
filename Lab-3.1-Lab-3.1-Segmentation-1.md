@@ -112,7 +112,7 @@ Gateway:  172.16.200.2
 DNS: 172.16.200.2	
 Hostname: wazuh-yourname
 ```
-- Netplan Format like this in the directory ```sudo nano /etc/netplan/00-installer-config.yaml```: 
+- Configure netplan like this in the directory ```sudo nano /etc/netplan/00-installer-config.yaml```: 
 ```
 network:
  ethernets:
