@@ -50,7 +50,7 @@ save
 - Set the DNS routing and next hop with these commands: 
 ```
 configure
-set protocols static route 172.16.200.0/28 next-hop 172.16.150.2
+set protocols static route 0.0.0.0/0 next-hop 172.16.150.2
 set system name-server 172.16.150.2
 commit
 save
