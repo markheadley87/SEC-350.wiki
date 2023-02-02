@@ -105,7 +105,7 @@ DNS:  172.16.200.2
 ### Setup Wazuh
 
 - Make sure the Wazuh server is on the MGMT network in VCenter
-- Configure the network settings with the following details (I like using nmtui for this):
+- Configure the network settings with the following details (we're using netplan for this):
 ```
 IP: 172.16.200.10/28
 Gateway:  172.16.200.2
