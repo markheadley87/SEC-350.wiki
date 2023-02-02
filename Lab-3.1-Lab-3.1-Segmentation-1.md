@@ -87,3 +87,33 @@ set protocols rip interface eth2
 set protocols rip network 172.16.50.0/29
 commit
 save
+```
+
+### Setting up MGMT02
+
+- Using the steps we used to setup WKS01, setup MGMT02 with the following information
+```
+IPV4 Settings for MGMT02
+IP Address:  172.16.200.11
+Netmask:  255.255.255.240 (yes this is a /28)
+Gateway:  172.16.200.2
+DNS:  172.16.200.2
+```
+- Change the hostname to mgmt02-{yourname}
+- Add an admin user {yourname} using the steps we used in WKS01
+
+### Setup Wazuh
+
+- Make sure the Wazuh server is on the MGMT network in VCenter
+- Configure the network settings with the following details (I like using nmtui for this):
+```
+IP: 172.16.200.10/28
+Gateway:  172.16.200.2
+DNS: 172.16.200.2	
+Hostname: wazuh-yourname (yes you can do this through nmtui)
+```
+
+
+
+
+
