@@ -127,6 +127,7 @@ network:
  version: 2
 ```
 - Set the hostname with: ```sudo hostname wazuh-{yourname}```
+- Reboot the Wazuh server for the netplan config to take effect.
  
 
 
