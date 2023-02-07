@@ -69,8 +69,8 @@ set protocols rip network 172.16.200.0/28
 
 - Setup your new NAT rule for the MGMT network:
 ```
-set source rule 20 description "NAT from MGMT to WAN"
-set source rule 20 outbound-interface eth0
+set nat source rule 20 description "NAT from MGMT to WAN"
+set nat source rule 20 outbound-interface eth0
 set nat source rule 20 source address 172.16.200.0/28
 set nat source rule 20 translation address masquerade
 commit
