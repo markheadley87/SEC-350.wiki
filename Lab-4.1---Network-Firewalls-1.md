@@ -47,7 +47,7 @@ set zone-policy zone DMZ from WAN firewall name WAN-to-DMZ
 commit
 save
 ```
-### Adding Rules to the firewalls.
+### Adding Rules to the Firewalls
 - To add rules to the different firewalls we have setup, follow these commands:
 ```
 set firewall name WAN-to-DMZ rule 10 action accept
