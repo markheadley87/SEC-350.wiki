@@ -103,6 +103,15 @@ show firewall name DMZ-to-LAN rule 10
 ```
 - If everything is good, exit that and type ```save``` to save it to boot.
 
+### Allow the Wazuh traffic back
+- To allow the connection back, type the following commands:
+```
+set firewall name LAN-to-DMZ rule 1 action accept
+set firewall name LAN-to-DMZ rule 1 state established enable
+commit
+```
+- Check the firewall "LAN-to-DMZ" to make sure everything is correctly set, then save like before. 
+
 
 
 
