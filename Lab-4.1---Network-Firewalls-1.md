@@ -138,6 +138,29 @@ commit
 ```
 - Check to make sure the traffic works (which it should), if so, save.
 
+### LAN to DMZ changes and setup
+- We need to add some allowed ports on the LAN-to-DMZ firewall so that we have access to port 80/tcp and 22/tcp
+- Port 80/tcp from LAN to web01
+- Port 22/tcp from mgmt01 to DMZ
+- To set these rules, follow these commands:
+```
+set firewall name LAN-to-DMZ rule 10 action accept
+set firewall name LAN-to-DMZ rule 10 description "Allow HTTP from LAN to web01"
+set firewall name LAN-to-DMZ rule 10 destination address 172.16.50.3
+set firewall name LAN-to-DMZ rule 10 destination port 80
+set firewall name LAN-to-DMZ rule 10 protocol tcp
+set firewall name DMZ-to-LAN rule 1 action accept
+set firewall name DMZ-to-LAN rule 1 state established enable
+set firewall name LAN-to-DMZ rule 11 action accept
+set firewall name LAN-to-DMZ rule 11 description "Allow SSH from MGMT01 to DMZ"
+set firewall name LAN-to-DMZ rule 11 destination address 172.16.50.0/29
+set firewall name LAN-to-DMZ rule 11 source address 172.16.150.10
+set firewall name LAN-to-DMZ rule 11 destination port 22
+set firewall name LAN-to-DMZ rule 11 protocol tcp
+commit
+```
+
+
 
 
 
