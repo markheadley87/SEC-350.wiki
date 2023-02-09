@@ -30,7 +30,7 @@ set zone-policy zone LAN interface eth2
 commit save
 ```
 
-## Creating default drop and log rules across fw01
+## Creating default drop and log rules across fw01 (WAN AND DMZ)
 
 ### Firewalls for WAN and DMZ
 - Set up the firewalls for default actions and logging:
@@ -40,14 +40,14 @@ set firewall name DMZ-to-WAN default-action drop
 set firewall name WAN-to-DMZ enable-default-log 
 set firewall name DMZ-to-WAN enable-default-log
 ```
-- Assign those firewalls to Zones
+- Assign those firewalls to Zones (WAN AND DMZ)
 ```
 set zone-policy zone WAN from DMZ firewall name DMZ-to-WAN 
 set zone-policy zone DMZ from WAN firewall name WAN-to-DMZ 
 commit
 save
 ```
-### Adding Rules to the Firewalls
+### Adding Rules to the Firewalls (WAN AND DMZ)
 - To add rules to the different firewalls we have setup, follow these commands:
 ```
 set firewall name WAN-to-DMZ rule 10 action accept
@@ -65,6 +65,29 @@ set firewall name DMZ-to-WAN rule 1 state established enable
 commit
 save
 ```
+
+### DMZ and LAN Traffic
+- Create the firewall zones using these commands:
+```
+set firewall name LAN-to-DMZ default-action drop
+set firewall name DMZ-to-LAN default-action drop
+set firewall name LAN-to-DMZ enable-default-log 
+set firewall name DMZ-to-LAN enable-default-log
+```
+- Assign those firewalls to Zones (WAN AND DMZ)
+```
+set zone-policy zone LAN from DMZ firewall name DMZ-to-LAN 
+set zone-policy zone DMZ from LAN firewall name LAN-to-DMZ 
+commit
+save
+```
+- To test to make sure these rules were applied correctly, go onto the web01 server and type the command:
+```
+curl https://172.16.200.10:1514
+```
+If it worked correctly, should see an image like this
+![image](https://user-images.githubusercontent.com/71234063/217879957-a2178ca3-9824-4eb7-9f9c-d5207593ef5f.png)
+
 
 
 
