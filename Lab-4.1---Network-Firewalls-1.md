@@ -123,7 +123,6 @@ commit
 ```
 - Check to make sure this is right, this is the most different ruleset so this is important:
 ```
-```
 show firewall name LAN-to-WAN rule 1
 show zone-policy
 ```
