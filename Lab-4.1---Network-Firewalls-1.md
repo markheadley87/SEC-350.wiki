@@ -128,6 +128,17 @@ show firewall name LAN-to-WAN rule 1
 show zone-policy
 ```
 - If all seems right, go ahead and save.
+- Now because I forgot to set the WAN-to-LAN setup, we'll do that now.
+```
+set firewall name WAN-to-LAN default-action drop
+set firewall name WAN-to-LAN enable-default-log
+set zone-policy zone LAN from WAN firewall name WAN-to-LAN
+set firewall name WAN-to-LAN rule 1 action accept
+set firewall name WAN-to-LAN rule 1 state established enable
+commit
+```
+- Check to make sure the traffic works
+
 
 
 
