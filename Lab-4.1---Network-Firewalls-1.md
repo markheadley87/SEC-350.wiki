@@ -47,6 +47,25 @@ set zone-policy zone DMZ from WAN firewall name WAN-to-DMZ
 commit
 save
 ```
+### Adding Rules to the firewalls.
+- To add rules to the different firewalls we have setup, follow these commands:
+```
+set firewall name WAN-to-DMZ rule 10 action accept
+set firewall name WAN-to-DMZ rule 10 description "Allow HTTP from WAN to DMZ"
+set firewall name WAN-to-DMZ rule 10 destination address 172.16.50.3
+set firewall name WAN-to-DMZ rule 10 destination port 80
+set firewall name WAN-to-DMZ rule 10 protocol tcp
+commit
+save
+```
+- And now to allow the established connections back out, we do the following commands:
+```
+set firewall name DMZ-to-WAN rule 1 action accept
+set firewall name DMZ-to-WAN rule 1 state established enable
+commit
+save
+```
+
 
 
 
