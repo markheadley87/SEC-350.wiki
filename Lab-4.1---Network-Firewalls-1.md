@@ -96,8 +96,12 @@ set firewall name DMZ-to-LAN rule 10 destination address 172.16.200.10
 set firewall name DMZ-to-LAN rule 10 destination port 1514,1515
 set firewall name DMZ-to-LAN rule 10 protocol tcp
 commit
-save
 ```
+- Check the rules to make sure everything was entered properly with: 
+```
+show firewall name DMZ-to-LAN rule 10
+```
+- If everything is good, exit that and type ```save``` to save it to boot.
 
 
 
