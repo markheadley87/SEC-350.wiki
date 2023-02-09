@@ -85,8 +85,19 @@ save
 ```
 curl https://172.16.200.10:1514
 ```
-If it worked correctly, should see an image like this
+- If it worked correctly, should see an image like this
 ![image](https://user-images.githubusercontent.com/71234063/217879957-a2178ca3-9824-4eb7-9f9c-d5207593ef5f.png)
+
+- To allow the connection, type this series of commands on FW01 (main firewall):
+```
+set firewall name DMZ-to-LAN rule 10 action accept
+set firewall name DMZ-to-LAN rule 10 description "Wazuh agent communications with Wazuh server"
+set firewall name DMZ-to-LAN rule 10 destination address 172.16.200.10
+set firewall name DMZ-to-LAN rule 10 destination port 1514,1515
+set firewall name DMZ-to-LAN rule 10 protocol tcp
+commit
+save
+```
 
 
 
