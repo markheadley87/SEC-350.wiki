@@ -118,7 +118,7 @@ commit
 set firewall name LAN-to-WAN default-action drop
 set firewall name LAN-to-WAN enable-default-log
 set zone-policy zone WAN from LAN firewall name LAN-to-WAN
-set firewall name LAN-to-DMZ rule 1 action accept
+set firewall name LAN-to-WAN rule 1 action accept
 commit
 ```
 - Check to make sure this is right, this is the most different ruleset so this is important:
@@ -127,6 +127,7 @@ commit
 show firewall name LAN-to-WAN rule 1
 show zone-policy
 ```
+- If all seems right, ```save```.
 
 
 
