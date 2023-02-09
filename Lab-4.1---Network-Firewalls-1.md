@@ -112,6 +112,21 @@ commit
 ```
 - Check the firewall "LAN-to-DMZ" to make sure everything is correctly set, then save like before. 
 
+### LAN-TO-WAN Firewall Setup
+- This firewall rule is a lot more lenient, so therefore, we only have to set the following rules: 
+```
+set firewall name LAN-to-WAN default-action drop
+set firewall name LAN-to-WAN enable-default-log
+set zone-policy zone WAN from LAN firewall name LAN-to-WAN
+set firewall name LAN-to-DMZ rule 1 action accept
+commit
+```
+- Check to make sure this is right, this is the most different ruleset so this is important:
+```
+```
+show firewall name LAN-to-WAN rule 1
+show zone-policy
+```
 
 
 
