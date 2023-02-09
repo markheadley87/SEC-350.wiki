@@ -127,7 +127,7 @@ commit
 show firewall name LAN-to-WAN rule 1
 show zone-policy
 ```
-- If all seems right, ```save```.
+- If all seems right, go ahead and save.
 
 
 
