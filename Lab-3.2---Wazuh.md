@@ -8,6 +8,10 @@
 curl -sO https://packages.wazuh.com/4.3/wazuh-install.sh && sudo bash ./wazuh-install.sh -a
 ```
 
+- Don't be an idiot like me, save your password somewhere. I'm just gonna save it here cause oh well.
+```
+Password for my web login: Q7CzxT?sFATCy2Idpta57fE89.Z1S?hT
+```
 - Check to be sure its running by opening a web browser on MGMT01 and going to the Wazuh server's ip
 
 ### Creating an agent for the Wazuh logging
