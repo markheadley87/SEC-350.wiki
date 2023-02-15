@@ -159,6 +159,57 @@ set firewall name LAN-to-DMZ rule 11 destination port 22
 set firewall name LAN-to-DMZ rule 11 protocol tcp
 commit
 ```
+### FW-MGMT Setup
+- Run these series of commands to setup the LAN-to-MGMT Firewall and MGMT-to-LAN Firewall
+
+```
+set zone-policy zone LAN interface eth0
+set zone-policy zone MGMT interface eth1
+set firewall name LAN-to-MGMT default-action drop
+set firewall name MGMT-to-LAN default-action drop
+set firewall name LAN-to-MGMT enable-default-log
+set firewall name MGMT-to-LAN enable-default-log
+set zone-policy zone LAN from MGMT firewall name MGMT-to-LAN
+set zone-policy zone MGMT from LAN firewall name LAN-to-MGMT
+set firewall name LAN-to-MGMT rule 10 action accept
+set firewall name LAN-to-MGMT rule 10 description "Allow 1514,1515 from LAN to Wazuh"
+set firewall name LAN-to-MGMT rule 10 destination address 172.16.200.10
+set firewall name LAN-to-MGMT rule 10 destination port 1514
+set firewall name LAN-to-MGMT rule 10 destination port 1515
+set firewall name LAN-to-MGMT rule 10 protocol tcp
+set firewall name MGMT-to-LAN rule 1 action accept
+set firewall name MGMT-to-LAN rule 1 state established enable
+set firewall name LAN-to-MGMT rule 11 action accept
+set firewall name LAN-to-MGMT rule 11 description "Allow 443/tcp from LAN to Wazuh"
+set firewall name LAN-to-MGMT rule 11 destination address 172.16.200.10
+set firewall name LAN-to-MGMT rule 11 destination port 443
+set firewall name LAN-to-MGMT rule 11 protocol tcp
+set firewall name LAN-to-MGMT rule 12 action accept
+set firewall name LAN-to-MGMT rule 12 description "Allow 22/tcp from LAN to Wazuh"
+set firewall name LAN-to-MGMT rule 12 destination address 172.16.200.10
+set firewall name LAN-to-MGMT rule 12 destination port 22
+set firewall name LAN-to-MGMT rule 12 protocol tcp
+set firewall name MGMT-to-LAN rule 10 action accept
+set firewall name MGMT-to-LAN rule 10 description "Allow MGMT initiate LAN connections"
+set firewall name MGMT-to-LAN rule 10 destination address 172.16.150.0/24
+set firewall name MGMT-to-LAN rule 10 source address 172.16.200.0/28
+set firewall name MGMT-to-LAN rule 10 protocol tcp
+set firewall name LAN-to-MGMT rule 1 action accept
+set firewall name LAN-to-MGMT rule 1 state established enable
+set firewall name MGMT-to-LAN rule 11 action accept
+set firewall name MGMT-to-LAN rule 11 description "Allow MGMT initiate DMZ connections"
+set firewall name MGMT-to-LAN rule 11 destination address 172.16.50.0/29
+set firewall name MGMT-to-LAN rule 11 source address 172.16.200.0/28
+set firewall name MGMT-to-LAN rule 11 protocol tcp
+
+
+
+
+
+
+
+
+
 
 
 
