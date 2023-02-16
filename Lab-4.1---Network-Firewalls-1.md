@@ -196,7 +196,7 @@ set firewall name LAN-to-MGMT rule 12 protocol tcp
 set firewall name MGMT-to-LAN rule 10 action accept
 set firewall name MGMT-to-LAN rule 10 description "Allow MGMT initiate DMZ connections"
 set firewall name MGMT-to-LAN rule 10 destination address 172.16.50.0/29
-set firewall name MGMT-to-LAN rule 10 source address 172.16.200.0/28
+set firewall name MGMT-to-LAN rule 10 source address 172.16.200.11
 set firewall name MGMT-to-LAN rule 10 protocol tcp
 set firewall name LAN-to-MGMT rule 1 action accept
 set firewall name LAN-to-MGMT rule 1 state established enable
