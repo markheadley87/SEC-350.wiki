@@ -162,6 +162,7 @@ commit
 ### FW-MGMT Setup
 - Run these series of commands to setup the LAN-to-MGMT Firewall and MGMT-to-LAN Firewall
 
+- LAN-to-MGMT + Zoning
 ```
 set zone-policy zone LAN interface eth0
 set zone-policy zone MGMT interface eth1
@@ -189,31 +190,17 @@ set firewall name LAN-to-MGMT rule 12 description "Allow 22/tcp from LAN to Wazu
 set firewall name LAN-to-MGMT rule 12 destination address 172.16.200.10
 set firewall name LAN-to-MGMT rule 12 destination port 22
 set firewall name LAN-to-MGMT rule 12 protocol tcp
+```
+- Now for MGMT-to-LAN
+```
 set firewall name MGMT-to-LAN rule 10 action accept
-set firewall name MGMT-to-LAN rule 10 description "Allow MGMT initiate LAN connections"
-set firewall name MGMT-to-LAN rule 10 destination address 172.16.150.0/24
+set firewall name MGMT-to-LAN rule 10 description "Allow MGMT initiate DMZ connections"
+set firewall name MGMT-to-LAN rule 10 destination address 172.16.50.0/29
 set firewall name MGMT-to-LAN rule 10 source address 172.16.200.0/28
 set firewall name MGMT-to-LAN rule 10 protocol tcp
 set firewall name LAN-to-MGMT rule 1 action accept
 set firewall name LAN-to-MGMT rule 1 state established enable
-set firewall name MGMT-to-LAN rule 11 action accept
-set firewall name MGMT-to-LAN rule 11 description "Allow MGMT initiate DMZ connections"
-set firewall name MGMT-to-LAN rule 11 destination address 172.16.50.0/29
-set firewall name MGMT-to-LAN rule 11 source address 172.16.200.0/28
-set firewall name MGMT-to-LAN rule 11 protocol tcp
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+set firewall name MGMT-to-LAN rule 20 action accept
+set firewall name MGMT-to-LAN rule 20 description "Allow MGMT initiate LAN connections"
+set firewall name MGMT-to-LAN rule 20 destination address 172.16.150.0/24
+```
