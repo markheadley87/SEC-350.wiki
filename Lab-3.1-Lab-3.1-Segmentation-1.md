@@ -78,7 +78,7 @@ save
 ```
 - Allow DNS Forwarding
 ```
-set service dns forwarding allow-from 172.16.200.2
+set service dns forwarding listen-address 172.16.200.2
 set service dns forwarding allow-from 172.16.200.0/28
 ```
 - Configure Rip:
